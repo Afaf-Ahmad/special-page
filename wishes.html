@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wishes and Gifts!</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700;900&display=swap" rel="stylesheet">
+</head>
+
+<body class="wishes-body">
+    <div class="wishes-container fade-in-down">
+        <h1 class="wishes-heading">To My Dearest <span class="highlight" id="wish-name"></span>!</h1>
+
+        <div class="animation-zone">
+            <div class="emoji balloon-float" style="left: 10%;">🎈</div>
+            <div class="emoji gift-pulse" style="left: 45%; animation-delay: 1.5s;">🎁</div>
+            <div class="emoji flower-sway" style="left: 80%; animation-delay: 0.5s;">🌸</div>
+            <div class="emoji balloon-float" style="left: 25%; animation-delay: 2.5s;">💖</div>
+            <div class="emoji gift-pulse" style="left: 60%; animation-delay: 3s;">🎀</div>
+            <div class="emoji gift-pulse" style="left: 70%; animation-delay: 3s;">🍫</div>
+        </div>
+
+        <div class="message-box">
+            <p class="special-message">
+                Happy Birthday! 🎉 May your day sparkle with moments of joy, laughter, and everything your heart
+                desires.
+                You are truly an amazing friend, and I am so grateful for you. Wishing you the best year ahead!
+                May Allah bless you with endless success, happiness, and love ❤✨. 
+                always keep smiling😊!
+            </p>
+        </div>
+
+        <div class="signature">
+            With Lots of Love, Your Friend Afaf Ahmad🫡.
+        </div>
+    </div>
+
+    <div class="confetti-container"></div>
+
+    <script>
+        // URL سے نام لے کر وشز میں ڈسپلے کرنا
+        document.addEventListener('DOMContentLoaded', () => {
+            const params = new URLSearchParams(window.location.search);
+            const nameFromUrl = params.get('name');
+            const wishNameElement = document.getElementById('wish-name');
+
+            if (nameFromUrl) {
+                wishNameElement.textContent = decodeURIComponent(nameFromUrl);
+            } else {
+                wishNameElement.textContent = 'Friend';
+            }
+
+            // Confetti effect start
+            createConfetti(50);
+        });
+
+        // Simple Confetti Function
+        function createConfetti(count) {
+            const container = document.querySelector('.confetti-container');
+            for (let i = 0; i < count; i++) {
+                const confetti = document.createElement('div');
+                confetti.classList.add('confetti');
+                confetti.style.left = Math.random() * 100 + 'vw';
+                confetti.style.animationDuration = Math.random() * 3 + 2 + 's';
+                confetti.style.backgroundColor = `hsl(${Math.random() * 360}, 100%, 50%)`;
+                container.appendChild(confetti);
+            }
+        }
+    </script>
+</body>
+
+</html>

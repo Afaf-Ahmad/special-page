@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Birthday Magic: Enter Name</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700;900&display=swap" rel="stylesheet">
+</head>
+
+<body class="landing-body">
+    <div class="bg-shape shape-1"></div>
+    <div class="bg-shape shape-2"></div>
+    <div class="bg-shape shape-3"></div>
+
+    <div class="card-container fade-in-up">
+        <div class="header-content">
+            <div class="stars pulse">✨</div>
+            <img src="https://em-content.zobj.net/source/apple/354/birthday-cake_1f382.png" alt="Cake"
+                class="cake-icon bounce">
+            <div class="stars pulse">✨</div>
+        </div>
+        <h1>You Are a Birthday Girl!</h1>
+        <p>Enter your name to create a magical birthday card! 🎊</p>
+        <input type="text" id="friend_name_input" placeholder="😎" value="" required>
+        <button type="button" class="magic-button sparkle-hover" onclick="goToCakePage()">
+            Create My Birthday Magic! ❤️
+        </button>
+    </div>
+
+    <script>
+        // JavaScript: Naam lekar اگلے صفحے پر بھیجنا
+        function goToCakePage() {
+            const name = document.getElementById('friend_name_input').value;
+            if (name.trim() !== "") {
+                // Naam ko URL query parameter ke taur par bhejna
+                window.location.href = `cake.html?name=${encodeURIComponent(name.trim())}`;
+            } else {
+                alert("Please enter a name!");
+            }
+        }
+    </script>
+</body>
+
+</html>

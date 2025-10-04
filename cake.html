@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Make A Wish!</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700;900&display=swap" rel="stylesheet">
+</head>
+
+<body class="cake-body">
+    <div class="balloon-container">
+        <div class="balloon" style="--random-x: 15vw; --random-y: 25vh; --color: #ff4d4d;"></div>
+        <div class="balloon" style="--random-x: 35vw; --random-y: 15vh; --color: #4d79ff;"></div>
+        <div class="balloon" style="--random-x: 55vw; --random-y: 35vh; --color: #ffcc00;"></div>
+        <div class="balloon" style="--random-x: 75vw; --random-y: 20vh; --color: #00cc00;"></div>
+        <div class="balloon" style="--random-x: 85vw; --random-y: 30vh; --color: #ff66cc;"></div>
+    </div>
+    <div class="wish-container fade-in-up">
+        <h1 id="cake-heading">Happy Birthday, <span id="friend-name"></span>!</h1>
+        <div class="cake-box">
+            <div class="cake floating">
+                <div class="layer layer-3"></div>
+                <div class="layer layer-2"></div>
+                <div class="layer layer-1"></div>
+                <div class="icing"></div>
+                <div class="sprinkles sprinkle-1"></div>
+                <div class="sprinkles sprinkle-2"></div>
+                <div class="sprinkles sprinkle-3"></div>
+                <div class="drip drip-1"></div>
+                <div class="drip drip-2"></div>
+                <div class="drip drip-3"></div>
+                <div class="candle-container">
+                    <div class="candle" id="candle-1">
+                        <div class="flame flicker-animation" onclick="blowOutCandle(1)"></div>
+                    </div>
+                    <div class="candle" id="candle-2">
+                        <div class="flame flicker-animation" onclick="blowOutCandle(2)"></div>
+                    </div>
+                    <div class="candle" id="candle-3">
+                        <div class="flame flicker-animation" onclick="blowOutCandle(3)"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <p class="instruction">Click on the candle flames one by one to blow them out! 🎉</p>
+        <p class="blowout-count">Candles remaining: <span id="remaining-count">3</span></p>
+    </div>
+    <script>
+        let candlesBlownOut = 0;
+        const totalCandles = 3;
+        let friendName = 'Friend';
+
+        // Get name from URL and display
+        document.addEventListener('DOMContentLoaded', () => {
+            const params = new URLSearchParams(window.location.search);
+            const nameFromUrl = params.get('name');
+            if (nameFromUrl) {
+                friendName = decodeURIComponent(nameFromUrl);
+                document.getElementById('friend-name').textContent = friendName;
+            }
+        });
+
+        // Blow out candle function
+        function blowOutCandle(id) {
+            const flame = document.querySelector(`#candle-${id} .flame`);
+            if (flame && flame.style.opacity !== '0') {
+                flame.style.opacity = '0';
+                flame.classList.remove('flicker-animation');
+                flame.onclick = null;
+                candlesBlownOut++;
+                document.getElementById('remaining-count').textContent = totalCandles - candlesBlownOut;
+
+                if (candlesBlownOut === totalCandles) {
+                    document.querySelector('.instruction').textContent = "Wish Granted! Redirecting to your surprise...";
+                    document.querySelector('.cake').classList.remove('floating');
+                    setTimeout(() => {
+                        window.location.href = `wishes.html?name=${encodeURIComponent(friendName)}`;
+                    }, 2000);
+                }
+            }
+        }
+    </script>
+</body>
+
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
